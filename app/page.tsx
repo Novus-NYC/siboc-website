@@ -1,151 +1,115 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, ClipboardPenLine, MessagesSquare, Store } from "lucide-react";
+import HarborWaves from "@/components/HarborWaves";
 import SiteImage from "@/components/SiteImage";
-import {
-  BREAKFAST_2025,
-  HOME_COMMUNITY_PHOTOS,
-  PROJECTS,
-  SERVICES,
-  SITE,
-  TESTIMONIALS,
-  TRUST_POINTS,
-} from "@/lib/siteData";
+import { PROJECTS, SITE, TESTIMONIALS } from "@/lib/siteData";
+import "./home.css";
 
 export const metadata: Metadata = {
   title: "SIBOC | Staten Island Business Outreach Center",
   description: SITE.description,
 };
 
+const services = [
+  { icon: MessagesSquare, title: "Business counseling", detail: "Talk through your plans, permits, marketing, or funding options with an advisor.", href: "/womens-business-center" },
+  { icon: ClipboardPenLine, title: "Entrepreneur training", detail: "Learn how to register a business, build a plan, and manage your finances.", href: "/entrepreneurial-assistance-center" },
+  { icon: BadgeCheck, title: "M/WBE certification", detail: "Get help applying for certification and finding city contracting opportunities.", href: "/m-wbe-certification" },
+  { icon: Store, title: "Neighborhood support", detail: "Work with other merchants to strengthen your local shopping district.", href: "/services#commercial-revitalization" },
+];
+
 export default function HomePage() {
+  const client = TESTIMONIALS[1];
   return (
     <main id="main-content">
-      <section className="home-hero">
-        <div className="hero-image" aria-hidden="true">
-          <SiteImage src={SITE.images.hero} alt="" priority sizes="100vw" />
-        </div>
+      <section className="home-hero dark">
+        {/* Johnny Lam, via Wikimedia Commons (CC0). */}
+        <SiteImage className="bridge-photo" src="/images/verrazzano-narrows.jpg" alt="" width={1280} height={848} sizes="100vw" priority />
+        <HarborWaves />
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Staten Island Business Outreach Center</p>
-            <h1>Free small business support for Staten Island.</h1>
-            <p>{SITE.mission} Get help with business registration, planning, financial literacy, capital access, procurement, M/WBE certification, and commercial corridor support.</p>
+            <p className="eyebrow">{SITE.fullName}</p>
+            <h1>Helping small<br />businesses <span>thrive.</span></h1>
+            <p className="hero-description">
+              Free counseling, training, and resources for Staten Island entrepreneurs, from your first idea to your next storefront.
+            </p>
             <div className="action-row">
-              <Link href="/contact" className="button primary">Get Free Business Assistance</Link>
-              <Link href="/services" className="button secondary">Explore Services</Link>
+              <Link href="/contact" className="button primary">Get free help <ArrowUpRight size={20} aria-hidden /></Link>
+              <a href="#services" className="button secondary">Explore services <ArrowDown size={18} aria-hidden /></a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="SIBOC facts">
-        <div className="container trust-grid">
-          {TRUST_POINTS.map((item, index) => (
-            <article className="trust-item" key={item}>
-              <span>{index + 1}</span>
-              <p>{item}</p>
-            </article>
+      <section className="container home-services" id="services">
+        <div className="home-heading">
+          <div>
+            <p className="eyebrow">Our services</p>
+            <h2>How we can help</h2>
+          </div>
+          <Link href="/services" className="text-link">View all services</Link>
+        </div>
+        <div className="service-links">
+          {services.map(({ icon: Icon, title, detail, href }) => (
+            <Link href={href} key={href}>
+              <div className="service-symbol"><Icon size={30} strokeWidth={1.65} aria-hidden /></div>
+              <ArrowUpRight className="service-arrow" size={22} aria-hidden />
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className="section container intro-section home-services-intro">
-        <div className="intro-copy">
-          <p className="eyebrow">Services</p>
-          <h2>Practical help for entrepreneurs, storefronts, and commercial corridors.</h2>
-        </div>
-        <div className="intro-note">
-          <p>SIBOC services are free and focused on concrete business needs: counseling, business plans, financial literacy, seminars, webinars, entrepreneurship training, M/WBE certification, contracting assistance, and related business/workforce support.</p>
-          <p className="service-free-note">All services are free.</p>
-        </div>
-      </section>
-
-      <section className="section container card-grid four-up services-card-grid">
-        {SERVICES.map((service) => (
-          <article className="card media-card" key={service.href}>
-            <SiteImage src={service.image} alt="" />
-            <div>
-              <h3>{service.label}</h3>
-              <p>{service.description}</p>
-              <Link href={service.href} className="text-link">Explore service</Link>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="section community-strip" aria-label="SIBOC in the community">
-        <div className="container community-strip-grid">
-          <div className="community-strip-copy">
-            <p className="eyebrow">Local work</p>
-            <h2>In the office, in workshops, and along Staten Island commercial corridors.</h2>
-            <p>
-              SIBOC combines one-on-one technical assistance with neighborhood business support, commercial
-              revitalization work, and free programming for entrepreneurs.
-            </p>
+      <section className="local-story dark">
+        <div className="container">
+          <SiteImage src="/images/siboc-empowerment-1.jpg" alt="SIBOC community members at the Empowerment Breakfast" sizes="(max-width: 760px) 100vw, 45vw" />
+          <div>
+            <p className="eyebrow">About SIBOC</p>
+            <h2>Part of the neighborhood <em>since 1980.</em></h2>
+            <p>We’re a Staten Island nonprofit and a partner of the U.S. Small Business Administration. Through our Women’s Business Center and other programs, we offer free support to local entrepreneurs.</p>
+            <Link href="/about" className="button secondary">Get to know us <ArrowRight size={18} aria-hidden /></Link>
           </div>
-          <div className="community-photo-grid" aria-hidden="true">
-            {HOME_COMMUNITY_PHOTOS.map((photo) => (
-              <SiteImage key={photo.src} src={photo.src} alt={photo.alt} sizes="(max-width: 900px) 100vw, 26vw" />
+        </div>
+      </section>
+
+      <section className="section container client-voice">
+        <p className="eyebrow">Client stories</p>
+        <blockquote>
+          <p>“It&apos;s wonderful to be working with people who truly care about our small businesses.”</p>
+          <footer><strong>{client.person}</strong> {client.business}</footer>
+        </blockquote>
+        <Link href="/client-testimonials" className="text-link">Read client stories</Link>
+      </section>
+
+      <section className="section muted-band">
+        <div className="container neighborhood">
+          <div>
+            <p className="eyebrow">Neighborhood projects</p>
+            <h2>Along Forest and Castleton Avenues</h2>
+            <p>See how local merchants and residents are shaping the future of Staten Island’s shopping districts.</p>
+          </div>
+          <div>
+            {PROJECTS.map((project) => (
+              <Link href={project.href} key={project.href}>{project.label}<ArrowUpRight size={24} aria-hidden /></Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section muted-band">
-        <div className="container split-summary">
-          <div>
-            <p className="eyebrow">Client Testimonials</p>
-            <h2>Business owners describe the support they received from SIBOC.</h2>
-            <Link href="/client-testimonials" className="button secondary">Read Testimonials</Link>
-          </div>
-          <blockquote className="quote-card">
-            <p>{TESTIMONIALS[1].quote}</p>
-            <footer>
-              <strong>{TESTIMONIALS[1].person}</strong>
-              <span>{TESTIMONIALS[1].title}, {TESTIMONIALS[1].business}</span>
-            </footer>
-          </blockquote>
-        </div>
+      <section className="container calendar-link">
+        <CalendarDays size={40} strokeWidth={1.5} aria-hidden />
+        <h2>Workshops &amp; community events</h2>
+        <Link href="/events" className="button secondary">View calendar <ArrowRight size={18} aria-hidden /></Link>
       </section>
 
-      <section className="section container">
-        <div className="section-heading">
-          <p className="eyebrow">Projects</p>
-          <h2>Commercial revitalization work on Staten Island.</h2>
-        </div>
-        <div className="card-grid three-up">
-          {PROJECTS.map((project) => (
-            <article className={`card media-card project-media-card image-${project.imageFit}`} key={project.href}>
-              <SiteImage src={project.image} alt="" style={{ objectPosition: project.imagePosition }} />
-              <div>
-                <h3>{project.label}</h3>
-                <p>{project.description}</p>
-                <Link href={project.href} className="text-link">View project</Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section container events-preview">
-        <div>
-          <p className="eyebrow">Events</p>
-          <h2>Upcoming programming and past community events.</h2>
-          <p>The SIBOC calendar is available for current workshops, corridor events, and business programming.</p>
-          <Link href="/events" className="button primary">View Events</Link>
-        </div>
-        <article className="card">
-          <p className="eyebrow">Past Event</p>
-          <h3>{BREAKFAST_2025.name}</h3>
-          <p>{BREAKFAST_2025.date} at {BREAKFAST_2025.venue}</p>
-        </article>
-      </section>
-
-      <section className="section final-cta">
+      <section className="section dark final-cta">
         <div className="container">
-          <h2>Get free business assistance from SIBOC.</h2>
-          <p>Contact the SIBOC team for counseling, program questions, certification help, or neighborhood business support.</p>
+          <h2>Let’s talk about <em>your business.</em></h2>
+          <p>Tell us what you’re working on and we’ll help you find the right program.</p>
           <div className="action-row">
-            <Link href="/contact" className="button primary">Contact SIBOC</Link>
-            <Link href="/donate" className="button secondary">Donate</Link>
+            <Link href="/contact" className="button primary">Get free help <ArrowUpRight size={20} aria-hidden /></Link>
+            <Link href="/donate" className="button secondary">Support SIBOC</Link>
           </div>
         </div>
       </section>
