@@ -34,7 +34,11 @@ body {
 .container { width: calc(100% - 2 * var(--gutter)); max-width: 1280px; margin-inline: auto; }
 .section { padding-block: var(--section); }
 .section.container + .section.container { padding-top: 0; }
-.muted-band { background: var(--mist); }
+.muted-band {
+  background-color: var(--mist);
+  background-image: radial-gradient(#7796a222 0.8px, transparent 0.8px);
+  background-size: 9px 9px;
+}
 svg { flex: none; }
 h1, h2, h3 { color: var(--ink); line-height: 1.08; letter-spacing: -.048em; font-weight: 650; text-wrap: balance; }
 h1 { font-size: clamp(2.75rem, 5vw, 5rem); }

@@ -96,6 +96,16 @@
   .service-links a:hover .service-more svg { translate: 3px -3px; }
   .neighborhood a:hover { color: var(--green); }
 }
+.local-story::after, .final-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url(/contours.svg) right bottom / min(65vw, 800px) auto no-repeat;
+  opacity: .18;
+}
+.final-cta::after { background-position: left center; opacity: .13; transform: scaleX(-1); }
 .local-story .container, .neighborhood { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
 .local-story .container { padding-block: var(--section); }
 .local-story img { width: 100%; border-radius: var(--radius); }
@@ -159,7 +169,7 @@
   .hero-copy .button { padding-inline: 10px; gap: 4px; }
 }
 
-.trust-points { background: #edf3f0; border-bottom: 1px solid #d3dfd9; }
+.trust-points { background: radial-gradient(#72938124 .8px, transparent .8px) 0 0 / 9px 9px, #edf3f0; border-bottom: 1px solid #d3dfd9; }
 .trust-points-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
