@@ -15,6 +15,9 @@ interface PageHeroProps {
 export default function PageHero({ title, subtitle, image = SITE.images.page, imagePosition, parent }: PageHeroProps) {
   return (
     <section className="page-hero dark">
+      <div className="page-photo">
+        <SiteImage src={image} style={{ objectPosition: imagePosition ?? "center 35%" }} alt="" priority sizes="(max-width: 760px) 100vw, 55vw" />
+      </div>
       <div className="container">
         <div>
           <nav aria-label="Breadcrumb" className="breadcrumb">
@@ -25,9 +28,6 @@ export default function PageHero({ title, subtitle, image = SITE.images.page, im
           </nav>
           <h1>{title}</h1>
           <p>{subtitle}</p>
-        </div>
-        <div className="page-photo">
-          <SiteImage src={image} style={{ objectPosition: imagePosition }} alt="" priority sizes="(max-width: 760px) 90vw, 38vw" />
         </div>
       </div>
     </section>
