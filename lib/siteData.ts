@@ -55,8 +55,8 @@ export const NAV = [
     href: "/about",
     children: [
       { label: "About SIBOC", href: "/about" },
-      { label: "Staff / Team", href: "/staff" },
-      { label: "Client Testimonials", href: "/client-testimonials" },
+      { label: "Our team", href: "/staff" },
+      { label: "Client stories", href: "/client-testimonials" },
     ],
   },
   {
@@ -85,38 +85,10 @@ export const NAV = [
 ] as const;
 
 export const ABOUT_PARAGRAPHS = [
-  "The Staten Island Business Outreach Center (SIBOC) is a not for profit organization that has been serving the community of Staten Island since 1980 providing small business development programs and technical assistance.",
-  "At SIBOC, our mission is to empower, educate, and elevate the Staten Island community, fostering a sustainable and inclusive economic future for everyone.",
-  "SIBOC is dedicated to fostering inclusive economic growth on Staten Island by providing tailored technical assistance, one-on-one counseling, and FREE programs to all small business owners and entrepreneurs.",
-  "As a Women's Business Center (WBC) and a proud partner of the U.S. Small Business Administration, SIBOC is committed to empowering entrepreneurs from diverse backgrounds, with a focus on fostering economic opportunities for underserved communities.",
-  "Through comprehensive business training, financial literacy education, and support with M/WBE certification, SIBOC equips entrepreneurs with practical business support. This work strengthens individual businesses and contributes to the broader economic, cultural, and social vitality of Staten Island communities.",
-  "SIBOC actively collaborates with small businesses, administers the Forest Avenue BID, and addresses quality-of-life issues through community-centered neighborhood work.",
+  "Since 1980, the Staten Island Business Outreach Center (SIBOC) has helped entrepreneurs start and grow businesses on Staten Island. We’re a nonprofit, and all our services are free.",
+  "Our counselors work one-on-one with owners on business plans, financial literacy, and M/WBE certification. As a Women’s Business Center and a partner of the U.S. Small Business Administration, we focus on reaching entrepreneurs in underserved communities.",
+  "Our work extends beyond individual businesses. We manage the Forest Avenue Business Improvement District and bring merchants and residents together to improve their neighborhoods.",
 ] as const;
-
-export const TRUST_POINTS = [
-  "Serving Staten Island Since 1980",
-  "All Services Are Free",
-  "Women's Business Center",
-  "Partner of the U.S. Small Business Administration",
-] as const;
-
-export const HOME_COMMUNITY_PHOTOS = [
-  {
-    src: "/images/siboc-empowerment-1.jpg",
-    alt: "SIBOC Empowerment event attendees gathered for a group photo",
-  },
-  {
-    src: SITE.images.reginaPabon,
-    alt: "Regina Pabon of BK2PR Catering",
-  },
-  {
-    src: "/images/siboc-empowerment-4.jpg",
-    alt: "SIBOC Empowerment event guests and community members",
-  },
-] as const;
-
-export const SERVICE_SUMMARY =
-  "SIBOC provides one-on-one counseling, business plan development, financial literacy, seminars, webinars, entrepreneurship training classes, M/WBE certification assistance, contracting assistance, and related business and workforce support. All services are FREE.";
 
 export const SERVICES = [
   {
@@ -124,21 +96,21 @@ export const SERVICES = [
     href: "/m-wbe-certification",
     image: SITE.images.mwbe,
     description:
-      "Free help understanding City certification, procurement pathways, and the benefits of selling to government.",
+      "Get help with your New York City application and learn how to bid on government contracts.",
   },
   {
     label: "Entrepreneur Assistance Center",
     href: "/entrepreneurial-assistance-center",
     image: SITE.images.eac,
     description:
-      "Training and technical assistance for people starting a business, recently launched, or strengthening an early-stage business.",
+      "Work on your business plan, registration, and financial skills in a program for new entrepreneurs.",
   },
   {
     label: "Women's Business Center",
     href: "/womens-business-center",
     image: SITE.images.wbc,
     description:
-      "Business counseling for Staten Island entrepreneurs covering startup, expansion, planning, licensing, funding resources, and marketing.",
+      "Meet with a counselor about licensing, funding, marketing, and expansion. All entrepreneurs are welcome.",
   },
   {
     label: "Commercial Revitalization",
@@ -194,7 +166,7 @@ export const PROJECTS = [
     imageFit: "cover",
     imagePosition: "center 42%",
     description:
-      "BID exploration in the Forest Avenue West area of Staten Island, from Manor Road-Willowbrook Road.",
+      "Explore plans for a Business Improvement District from Manor Road to Willowbrook Road.",
   },
   {
     label: "Forest Avenue BID",

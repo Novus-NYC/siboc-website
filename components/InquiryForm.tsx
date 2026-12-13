@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useId, useState } from "react";
 import { CONTACT } from "@/lib/siteData";
 
 interface InquiryFormProps {
@@ -17,9 +17,10 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function InquiryForm({
   program,
-  title = "Quick Message",
+  title = "Your message",
   buttonLabel = "Send Message",
 }: InquiryFormProps) {
+  const formId = useId();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -104,83 +105,83 @@ export default function InquiryForm({
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
       <input type="hidden" name="program" value={program ?? "General inquiry"} />
       <div className="hidden-field" aria-hidden="true">
-        <label htmlFor={`${program ?? "general"}-company-website`}>Company website</label>
-        <input id={`${program ?? "general"}-company-website`} name="company_website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${formId}-company-website`}>Company website</label>
+        <input id={`${formId}-company-website`} name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <h3>{title}</h3>
+      {program ? <h3>{title}</h3> : <h2>{title}</h2>}
       {program ? (
         <p>
-          Tell us what you need for <strong>{program}</strong>. SIBOC will follow up with next steps.
+          Tell us how we can help with <strong>{program}</strong>.
         </p>
       ) : null}
 
       <div className="form-grid">
-        <label htmlFor={`${program ?? "general"}-name`}>
+        <label htmlFor={`${formId}-name`}>
           Name <span aria-hidden="true">*</span>
         </label>
         <input
-          id={`${program ?? "general"}-name`}
+          id={`${formId}-name`}
           name="name"
           type="text"
           autoComplete="name"
           required
           aria-invalid={fieldErrors.name ? "true" : undefined}
-          aria-describedby={fieldErrors.name ? `${program ?? "general"}-name-error` : undefined}
+          aria-describedby={fieldErrors.name ? `${formId}-name-error` : undefined}
         />
         {fieldErrors.name ? (
-          <p className="field-error" id={`${program ?? "general"}-name-error`}>
+          <p className="field-error" id={`${formId}-name-error`}>
             {fieldErrors.name}
           </p>
         ) : null}
 
-        <label htmlFor={`${program ?? "general"}-email`}>
+        <label htmlFor={`${formId}-email`}>
           Email <span aria-hidden="true">*</span>
         </label>
         <input
-          id={`${program ?? "general"}-email`}
+          id={`${formId}-email`}
           name="email"
           type="email"
           autoComplete="email"
           required
           aria-invalid={fieldErrors.email ? "true" : undefined}
-          aria-describedby={fieldErrors.email ? `${program ?? "general"}-email-error` : undefined}
+          aria-describedby={fieldErrors.email ? `${formId}-email-error` : undefined}
         />
         {fieldErrors.email ? (
-          <p className="field-error" id={`${program ?? "general"}-email-error`}>
+          <p className="field-error" id={`${formId}-email-error`}>
             {fieldErrors.email}
           </p>
         ) : null}
 
-        <label htmlFor={`${program ?? "general"}-phone`}>Phone</label>
+        <label htmlFor={`${formId}-phone`}>Phone (optional)</label>
         <input
-          id={`${program ?? "general"}-phone`}
+          id={`${formId}-phone`}
           name="phone"
           type="tel"
           autoComplete="tel"
           aria-invalid={fieldErrors.phone ? "true" : undefined}
-          aria-describedby={fieldErrors.phone ? `${program ?? "general"}-phone-error` : undefined}
+          aria-describedby={fieldErrors.phone ? `${formId}-phone-error` : undefined}
         />
         {fieldErrors.phone ? (
-          <p className="field-error" id={`${program ?? "general"}-phone-error`}>
+          <p className="field-error" id={`${formId}-phone-error`}>
             {fieldErrors.phone}
           </p>
         ) : null}
 
-        <label htmlFor={`${program ?? "general"}-message`}>
+        <label htmlFor={`${formId}-message`}>
           Message <span aria-hidden="true">*</span>
         </label>
         <textarea
-          id={`${program ?? "general"}-message`}
+          id={`${formId}-message`}
           name="message"
           rows={5}
           required
           defaultValue={program ? `I'm interested in ${program}. Please contact me with next steps.` : ""}
           aria-invalid={fieldErrors.message ? "true" : undefined}
-          aria-describedby={fieldErrors.message ? `${program ?? "general"}-message-error` : undefined}
+          aria-describedby={fieldErrors.message ? `${formId}-message-error` : undefined}
         />
         {fieldErrors.message ? (
-          <p className="field-error" id={`${program ?? "general"}-message-error`}>
+          <p className="field-error" id={`${formId}-message-error`}>
             {fieldErrors.message}
           </p>
         ) : null}

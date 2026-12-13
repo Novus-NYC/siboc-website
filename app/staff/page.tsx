@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import SiteImage from "@/components/SiteImage";
 import { SITE, STAFF_BOARD, STAFF_TEAM } from "@/lib/siteData";
 
@@ -11,14 +11,9 @@ export const metadata: Metadata = {
 export default function StaffPage() {
   return (
     <main id="main-content">
-      <section className="section page-intro container">
-        <p className="eyebrow">SIBOC</p>
-        <h1>Staff / Team</h1>
-        <p>Meet the SIBOC staff and view the Staten Island Business Outreach Center Board of Directors.</p>
-        <Link href="/about" className="text-link">Read about SIBOC</Link>
-      </section>
+      <PageHero title="Our team" parent="About" subtitle="Meet the people behind our small business programs and neighborhood projects." image={SITE.images.about} imagePosition="center 68%" />
 
-      <section className="section container">
+      <section className="section container" id="team">
         <div className="staff-grid">
           {STAFF_TEAM.map((member) => (
             <article className="staff-card" key={`${member.name}-${member.role}`}>
@@ -32,13 +27,13 @@ export default function StaffPage() {
         </div>
       </section>
 
-      <section className="section muted-band">
+      <section className="section muted-band" id="board">
         <div className="container content-grid">
           <div>
             <SiteImage className="rounded-image" src={SITE.images.board} alt="SIBOC Board of Directors group photo" sizes="(max-width: 960px) 100vw, 50vw" />
           </div>
           <div>
-            <p className="eyebrow">Board of Directors</p>
+            <h2>Board of Directors</h2>
             <div className="directory-grid compact">
               {STAFF_BOARD.map((member) => (
                 <article className="directory-card" key={member.name}>

@@ -11,19 +11,19 @@ export const metadata: Metadata = {
 export default function WomensBusinessCenterPage() {
   return (
     <main id="main-content">
-      <PageHero title="Women's Business Center Staten Island" subtitle="Business counseling for Staten Island entrepreneurs." image={SITE.images.wbc} />
+      <PageHero parent="Services" title="Women's Business Center" subtitle="Business counseling for Staten Island entrepreneurs." image={SITE.images.wbc} />
 
       <section className="section container content-grid">
         <div>
           <p className="eyebrow">WBC</p>
-          <h2>Support for Staten Island small business owners and entrepreneurs.</h2>
+          <h2>One-on-one guidance for your business.</h2>
         </div>
         <div className="prose">
-          <p>The Women&apos;s Business Center is dedicated to assisting all Staten Island small business owners and entrepreneurs with all aspects of their business.</p>
+          <p>The Women’s Business Center (WBC) welcomes all Staten Island entrepreneurs. Meet with a counselor to plan your next step, from applying for a permit to exploring options for expansion.</p>
           <p>The Staten Island Business Outreach Center (SIBOC) serves small businesses and residents throughout Staten Island, NY. SIBOC is part of the Business Outreach Center Network (BOC), which serves over 3,000 clients throughout New York City.</p>
           <div className="action-row">
-            <a href={SITE.external.bocWbc} className="button secondary" target="_blank" rel="noopener noreferrer">Learn About BOC/WBC</a>
-            <a href="#program-inquiry" className="button primary">Request Free Help From SIBOC</a>
+            <a href="#program-inquiry" className="button primary">Request free help</a>
+            <a href={SITE.external.bocWbc} className="button secondary" target="_blank" rel="noopener noreferrer">About the network</a>
           </div>
         </div>
       </section>

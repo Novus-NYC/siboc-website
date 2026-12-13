@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content">
-      <PageHero title="Commercial Revitalization Projects" subtitle="Neighborhood corridor research, BID exploration, and district management." image={SITE.images.hero} imagePosition="center 36%" />
+      <PageHero title="Neighborhood projects" subtitle="Working with merchants and residents to strengthen local shopping districts." image={SITE.images.hero} imagePosition="center 36%" />
 
       <section className="section container lead-project" id="west-brighton-cdna">
         <div>
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
           <p>In partnership with NYC Small Business Services, SIBOC is conducting a Commercial District Needs Assessment (CDNA) in the West Brighton neighborhood of Staten Island.</p>
           <p>This study is looking specifically at the Castleton Avenue and Forest Avenue business corridors.</p>
           <div className="action-row">
-            <a href={SITE.external.westBrightonSurvey} className="button primary" target="_blank" rel="noopener noreferrer">Take the West Brighton Consumer Survey</a>
+            <a href={SITE.external.westBrightonSurvey} className="button primary" target="_blank" rel="noopener noreferrer">Take the West Brighton survey</a>
           </div>
         </div>
         <aside className="card">
@@ -37,18 +37,21 @@ export default function ProjectsPage() {
       </section>
 
       <section className="section muted-band">
-        <div className="container prose wide">
-          <p>A CDNA highlights the existing business landscape, consumer characteristics, physical environment, and unique character of the commercial corridors and local businesses that make up the identity of each neighborhood. Each CDNA is completed in partnership with local community-based organizations, and includes analysis of the storefront and retail mix, door-to-door merchant surveys, consumer and shopper surveys, and in-depth inventory of streetscape conditions that affect the shopping experience.</p>
-          <p>CDNAs identify the needs and opportunities for local neighborhood revitalization, with recommendations for merchant organizing, public programming, district marketing and branding, streetscape enhancements, business support services, and other quality-of-life improvements that can be funded by Neighborhood 360 Grants, Avenue NYC grants, or other organizations.</p>
+        <div className="container content-grid">
+          <h2>How the assessment helps</h2>
+          <div className="prose">
+            <p>Local organizations visit merchants door to door, survey shoppers, and document street conditions to learn what makes each neighborhood unique and where it needs support.</p>
+            <p>The findings guide recommendations for merchant organizing, public programs, district marketing, street improvements, and business services. Neighborhood 360 Grants, Avenue NYC grants, and other organizations can fund these improvements.</p>
+          </div>
         </div>
       </section>
 
       <section className="section container">
         <div className="section-heading">
           <p className="eyebrow">More projects</p>
-          <h2>Forest Avenue corridor work.</h2>
+          <h2>Along Forest Avenue</h2>
         </div>
-        <div className="card-grid three-up">
+        <div className="card-grid">
           {PROJECTS.slice(1).map((project) => (
             <article className={`card media-card project-media-card image-${project.imageFit}`} key={project.href}>
               <SiteImage src={project.image} alt="" style={{ objectPosition: project.imagePosition }} />

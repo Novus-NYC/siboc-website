@@ -11,13 +11,13 @@ export default function ProgramContactForm({ program }: ProgramContactFormProps)
       <article className="panel form-panel">
         <div>
           <p className="eyebrow">Free SIBOC assistance</p>
-          <h2>Request Help From SIBOC</h2>
+          <h2>Request free help</h2>
           <p>
             Submit a program inquiry or call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>. Required fields are
             marked with an asterisk.
           </p>
         </div>
-        <InquiryForm program={program} buttonLabel="Send Program Inquiry" />
+        <InquiryForm program={program} buttonLabel="Send inquiry" />
       </article>
     </section>
   );
