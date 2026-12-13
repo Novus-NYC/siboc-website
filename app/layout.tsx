@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Jost, Roboto } from "next/font/google";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import { Analytics } from "@vercel/analytics/next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE } from "@/lib/siteData";
 import "./globals.css";
-
-const roboto = Roboto({ subsets: ["latin"], variable: "--font-body", weight: ["400", "500", "700"] });
-const jost = Jost({ subsets: ["latin"], variable: "--font-head", weight: ["400", "500", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
@@ -34,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${roboto.variable} ${jost.variable}`}>
+    <html lang="en">
       <body>
         <SiteHeader />
         {children}

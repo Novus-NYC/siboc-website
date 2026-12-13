@@ -1,68 +1,54 @@
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import SiteImage from "@/components/SiteImage";
-import { CONTACT, SITE } from "@/lib/siteData";
+import { CONTACT, SERVICES, SITE } from "@/lib/siteData";
 
 export default function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-intro">
-          <SiteImage src={SITE.logo} width={144} height={44} alt="Staten Island Business Outreach Center" sizes="144px" />
-          <p>{SITE.description}</p>
-          <div className="social-links" aria-label="Social links">
+          <Link href="/" aria-label="SIBOC home">
+            <SiteImage src={SITE.logo} width={164} height={50} alt="" sizes="164px" />
+          </Link>
+          <p>Serving Staten Island’s small business community since 1980.</p>
+          <div className="social-links">
             <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram
+              Instagram <ArrowUpRight size={15} aria-hidden />
             </a>
             <a href={SITE.socials.facebook} target="_blank" rel="noopener noreferrer">
-              Facebook
+              Facebook <ArrowUpRight size={15} aria-hidden />
             </a>
           </div>
         </div>
-
-        <nav aria-label="Footer about links">
+        <nav aria-label="Explore SIBOC">
           <h2>Explore</h2>
-          <ul>
-            <li><Link href="/about">About</Link></li>
-            <li><Link href="/staff">Staff / Team</Link></li>
-            <li><Link href="/client-testimonials">Client Testimonials</Link></li>
-            <li><Link href="/events">Events</Link></li>
-            <li><Link href="/donate">Donate</Link></li>
-          </ul>
+          <Link href="/about">About SIBOC</Link>
+          <Link href="/staff">Our team</Link>
+          <Link href="/client-testimonials">Client stories</Link>
+          <Link href="/projects">Projects</Link>
+          <Link href="/events">Events</Link>
+          <Link href="/donate">Donate</Link>
         </nav>
-
-        <nav aria-label="Footer service links">
+        <nav aria-label="Footer services">
           <h2>Services</h2>
-          <ul>
-            <li><Link href="/services">Services Overview</Link></li>
-            <li><Link href="/m-wbe-certification">M/WBE Certification</Link></li>
-            <li><Link href="/entrepreneurial-assistance-center">Entrepreneur Assistance Center</Link></li>
-            <li><Link href="/womens-business-center">Women&apos;s Business Center</Link></li>
-            <li><Link href="/services#commercial-revitalization">Commercial Revitalization</Link></li>
-          </ul>
+          <Link href="/services">All services</Link>
+          {SERVICES.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </nav>
-
-        <nav aria-label="Footer project and contact links">
-          <h2>Contact</h2>
-          <ul>
-            <li>{CONTACT.address}</li>
-            <li><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
-            <li><a href={CONTACT.emailHref}>{CONTACT.email}</a></li>
-            <li><Link href="/projects">Projects</Link></li>
-            <li><Link href="/contact">Contact SIBOC</Link></li>
-          </ul>
+        <nav aria-label="Footer contact">
+          <h2>Get in touch</h2>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`}>
+            <MapPin size={17} aria-hidden />{CONTACT.address}
+          </a>
+          <a href={CONTACT.phoneHref}><Phone size={17} aria-hidden />{CONTACT.phone}</a>
+          <a href={CONTACT.emailHref}><Mail size={17} aria-hidden />{CONTACT.email}</a>
+          <Link className="text-link" href="/contact">Contact SIBOC</Link>
         </nav>
       </div>
-      <div className="footer-bottom">
-        <div className="container footer-bottom-row">
-          <p>&copy; {year} Staten Island Business Outreach Center. All rights reserved.</p>
-          <p>
-            <a href="/contact">Accessibility feedback</a>
-            <span aria-hidden="true"> · </span>
-            <a className="footer-credit-link" href="https://www.novusnyc.org" target="_blank" rel="noopener noreferrer">Made by Novus</a>
-          </p>
-        </div>
+      <div className="container footer-bottom">
+        <p>© {new Date().getFullYear()} {SITE.fullName}. All rights reserved.</p>
+        <Link href="/contact">Accessibility feedback</Link>
+        <a href="https://www.novusnyc.org" target="_blank" rel="noopener noreferrer">Made by Novus</a>
       </div>
     </footer>
   );
