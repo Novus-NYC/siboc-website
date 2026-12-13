@@ -190,3 +190,5 @@ body:has(.gallery-dialog[open]) { overflow: hidden; }
   .form-panel { padding: 0; background: transparent; border: none; }
   .contact-form .button { width: 100%; }
 }
+
+@media (min-width: 761px) { .page-hero .page-photo { position: absolute; inset: var(--header) 0 0 50%; } .page-hero .page-photo::before { display:none; } .page-hero .page-photo img { height: 100%; border-radius: 0; box-shadow: none; mask-image: linear-gradient(to right, transparent, black 35%); } .page-hero .container > div:first-child { position: relative; z-index: 1; } }
