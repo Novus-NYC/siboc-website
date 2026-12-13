@@ -1,6 +1,6 @@
 .home-hero {
   background: #04192f;
-  min-height: clamp(640px, 82svh, 880px);
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding-block: calc(var(--header) + 90px) 100px;
@@ -125,7 +125,7 @@
 }
 @media (max-width: 760px) {
   .local-story .container, .neighborhood { grid-template-columns: 1fr; gap: 42px; }
-  .home-hero { min-height: 700px; padding-block: 240px 64px; align-items: end; }
+  .home-hero { min-height: 100svh; padding-block: 240px 64px; align-items: end; }
   .bridge-photo { width: 100%; object-position: 59% top; mask-image: none; }
   .home-hero::after {
     background: linear-gradient(0deg, #04192f 0%, #04192fd9 35%, #04192f85 62%, transparent 90%);
