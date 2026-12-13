@@ -60,6 +60,7 @@ export default function HomePage() {
             <Link href={href} key={href}>
               <h3>{title}</h3>
               <p>{detail}</p>
+              <span className="service-more">Learn more <ArrowUpRight size={17} aria-hidden /></span>
             </Link>
           ))}
         </div>

@@ -56,7 +56,7 @@
 .feature-list article { border-top: 3px solid #90c747; padding-top: 24px; }
 .feature-list p { font-size: 1rem; }
 .card, .panel, .testimonial-card {
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: white;
   border: 1px solid var(--line);
   padding: clamp(24px, 3.2vw, 52px);
@@ -80,7 +80,7 @@ a.media-card:hover .text-link::after { transform: translate(3px, -3px); }
   padding: 24px;
   font-weight: 550;
   background: #ffffffcf;
-  border-radius: 16px;
+  border-radius: 6px;
   color: var(--navy);
   line-height: 1.5;
 }
