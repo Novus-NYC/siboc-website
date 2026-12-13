@@ -41,6 +41,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="trust-points" aria-label="About our services">
+        <div className="container trust-points-grid">
+          <p>Serving Staten Island since 1980</p><p>All services are free</p><p>Women’s Business Center</p><p>Partner of the U.S. Small Business Administration</p>
+        </div>
+      </section>
+
       <section className="container home-services" id="services">
         <div className="home-heading">
           <div>
