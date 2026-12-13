@@ -18,6 +18,7 @@ export default function ServicesPage() {
         <div className="section-heading">
           <p className="eyebrow">Programs</p>
           <h2>Find the right support</h2>
+          <p>All services are free. SIBOC offers one-on-one counseling, business plan development, financial literacy, seminars, webinars, entrepreneurship training, M/WBE certification assistance, contracting assistance, and related business and workforce support.</p>
           <p>Choose a program to request help, or <Link href="/contact">ask our team</Link> where to start.</p>
         </div>
         <div className="card-grid">

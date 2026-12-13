@@ -86,6 +86,7 @@ export const NAV = [
 
 export const ABOUT_PARAGRAPHS = [
   "Since 1980, the Staten Island Business Outreach Center (SIBOC) has helped entrepreneurs start and grow businesses on Staten Island. We’re a nonprofit, and all our services are free.",
+  "Our mission is to empower, educate, and elevate the Staten Island community, building a sustainable and inclusive economic future for everyone.",
   "Our counselors work one-on-one with owners on business plans, financial literacy, and M/WBE certification. As a Women’s Business Center and a partner of the U.S. Small Business Administration, we focus on reaching entrepreneurs in underserved communities.",
   "Our work extends beyond individual businesses. We manage the Forest Avenue Business Improvement District and bring merchants and residents together to improve their neighborhoods.",
 ] as const;

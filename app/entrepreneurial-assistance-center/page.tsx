@@ -19,7 +19,7 @@ export default function EacPage() {
           <h2>Build your first business plan.</h2>
         </div>
         <div className="prose">
-          <p>Whether you’re testing an idea or growing a new business, the Entrepreneur Assistance Center (EAC) can help you evaluate costs, register your business, and develop a marketing strategy.</p>
+          <p>Whether you’re testing an idea, strengthening an early-stage business, or planning to expand, the Entrepreneur Assistance Center (EAC) can help you evaluate costs, register your business, and develop a marketing strategy.</p>
           <p>Our 8- and 10-week programs give you time to work on your business with guidance from our team.</p>
           <div className="action-row">
             <a href="#program-inquiry" className="button primary">Request free help</a>
