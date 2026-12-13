@@ -155,3 +155,5 @@
 @media (max-width: 375px) {
   .hero-copy .button { padding-inline: 10px; gap: 4px; }
 }
+
+@media(max-width:580px){ .service-links a { display: block; } .service-links p { margin-top: 12px; } }

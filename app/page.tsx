@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, ClipboardPenLine, MessagesSquare, Store } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 import HarborWaves from "@/components/HarborWaves";
 import SiteImage from "@/components/SiteImage";
 import { PROJECTS, SITE, TESTIMONIALS } from "@/lib/siteData";
@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { icon: MessagesSquare, title: "Business counseling", detail: "Talk through your plans, permits, marketing, or funding options with an advisor.", href: "/womens-business-center" },
-  { icon: ClipboardPenLine, title: "Entrepreneur training", detail: "Learn how to register a business, build a plan, and manage your finances.", href: "/entrepreneurial-assistance-center" },
-  { icon: BadgeCheck, title: "M/WBE certification", detail: "Get help applying for certification and finding city contracting opportunities.", href: "/m-wbe-certification" },
-  { icon: Store, title: "Neighborhood support", detail: "Work with other merchants to strengthen your local shopping district.", href: "/services#commercial-revitalization" },
+  { title: "Business counseling", detail: "Talk through your plans, permits, marketing, or funding options with an advisor.", href: "/womens-business-center" },
+  { title: "Entrepreneur training", detail: "Learn how to register a business, build a plan, and manage your finances.", href: "/entrepreneurial-assistance-center" },
+  { title: "M/WBE certification", detail: "Get help applying for certification and finding city contracting opportunities.", href: "/m-wbe-certification" },
+  { title: "Neighborhood support", detail: "Work with other merchants to strengthen your local shopping district.", href: "/services#commercial-revitalization" },
 ];
 
 export default function HomePage() {
@@ -50,10 +50,8 @@ export default function HomePage() {
           <Link href="/services" className="text-link">View all services</Link>
         </div>
         <div className="service-links">
-          {services.map(({ icon: Icon, title, detail, href }) => (
+          {services.map(({ title, detail, href }) => (
             <Link href={href} key={href}>
-              <div className="service-symbol"><Icon size={30} strokeWidth={1.65} aria-hidden /></div>
-              <ArrowUpRight className="service-arrow" size={22} aria-hidden />
               <h3>{title}</h3>
               <p>{detail}</p>
             </Link>
