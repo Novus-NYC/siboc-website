@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import SiteImage from "@/components/SiteImage";
-import { DONATION, SITE } from "@/lib/siteData";
+import { CONTACT, DONATION, SITE } from "@/lib/siteData";
 
 export const metadata: Metadata = {
   title: "Donate to SIBOC | Support Staten Island Small Businesses",
@@ -11,40 +11,32 @@ export const metadata: Metadata = {
 export default function DonatePage() {
   return (
     <main id="main-content">
-      <PageHero title="Donate to SIBOC" subtitle="The small business community needs you." image={SITE.images.donate} />
+      <PageHero title="Donate to SIBOC" subtitle="Help keep counseling, training, and neighborhood programs free for Staten Island businesses." image={SITE.images.donate} />
 
       <section className="section container donate-layout">
-        <article className="panel media-card">
-          <SiteImage src={SITE.images.donate} alt="SIBOC business support participant" sizes="(max-width: 960px) 100vw, 50vw" />
-          <div className="prose">
-            <h2>Your support matters.</h2>
-            <p>Together, we can foster a sustainable local economy and build a community where people are proud to work, live, and shop.</p>
-            <p>Your gift will support SIBOC&apos;s mission to give Staten Island access to all the resources needed to create thriving neighborhoods.</p>
+        <article className="panel stack">
+          <div>
+            <p className="eyebrow">Donate online</p>
+            <h2>Give with PayPal</h2>
+            <p>Your gift helps local entrepreneurs get the resources they need to start and grow a business.</p>
+            <a className="paypal-button" href={SITE.external.paypal} target="_blank" rel="noopener noreferrer">
+              Donate with PayPal
+            </a>
+          </div>
+          <div className="qr-row">
+            <SiteImage src={SITE.images.donateQr} alt="SIBOC PayPal donation QR code" width={128} height={128} sizes="110px" />
+            <p>Scan to open the donation page on your phone.</p>
           </div>
         </article>
 
         <article className="panel stack">
           <div>
-            <p className="eyebrow">Donate by Mail</p>
+            <p className="eyebrow">Donate by mail</p>
             <h2>Mail a check</h2>
-            <p>Mail a check payable to <strong>{DONATION.payableTo}</strong>.</p>
+            <p>Make your check payable to <strong>{DONATION.payableTo}</strong>.</p>
             <address>{DONATION.mailAddress}</address>
+            <p>Please call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> to confirm the mailing address before sending a check.</p>
           </div>
-
-          <div>
-            <p className="eyebrow">Donate Online</p>
-            <h2>PayPal</h2>
-            <p>Donate online via PayPal using the link below.</p>
-            <a className="paypal-button" href={SITE.external.paypal} target="_blank" rel="noopener noreferrer">
-              Donate with PayPal
-            </a>
-          </div>
-
-          <div className="qr-row">
-            <SiteImage src={SITE.images.donateQr} alt="SIBOC PayPal donation QR code" width={240} height={240} sizes="110px" />
-            <p>Scan the QR code for the SIBOC PayPal donation link.</p>
-          </div>
-
           <p className="fine-print">{DONATION.taxText}</p>
         </article>
       </section>

@@ -12,18 +12,18 @@ export const metadata: Metadata = {
 export default function ForestAvenueWestPage() {
   return (
     <main id="main-content">
-      <PageHero title="Forest Avenue West" subtitle="BID Exploration" image={SITE.images.forestWest} />
+      <PageHero parent="Projects" title="Forest Avenue West" subtitle="Exploring a new Business Improvement District on Forest Avenue." image={SITE.images.forestWest} />
 
       <section className="section container content-grid">
         <div>
           <p className="eyebrow">BID exploration</p>
-          <h2>Forest Avenue West business improvement district formation work.</h2>
+          <h2>Help shape the district.</h2>
         </div>
         <div className="prose">
-          <p>The Staten Island Business Outreach Center has recently started business improvement district (BID) exploration efforts in the Forest Avenue West area of Staten Island, from Manor Road-Willowbrook Road. Becoming a BID requires SIBOC to go through the many BID formation phases. With the help of the local community, SIBOC is on its way to having the Forest Avenue West BID formalized.</p>
+          <p>SIBOC is working with the community to explore forming a Business Improvement District (BID) along Forest Avenue West, from Manor Road to Willowbrook Road.</p>
+          <p>Forming a BID takes several steps. Contact us to share your ideas or find out how to participate.</p>
           <div className="action-row">
             <Link href="/contact" className="button primary">Get Involved</Link>
-            <Link href="/contact" className="button secondary">Contact SIBOC</Link>
             <Link href="/events" className="button secondary">View Events</Link>
           </div>
         </div>
@@ -36,13 +36,13 @@ export default function ForestAvenueWestPage() {
           </div>
           <div className="prose">
             <p className="eyebrow">Steering Committee</p>
-            <h2>Local stakeholders engaged with SIBOC.</h2>
-            <p>The Forest West Steering Committee is a group of local stakeholders who are proactively engaged with SIBOC.</p>
+            <h2>Who’s involved?</h2>
+            <p>Local business owners, property owners, and community partners serve on the Forest West Steering Committee. Members take on several roles.</p>
             <ul className="check-list">
-              <li>is informed of the work being done</li>
-              <li>is solicited for regular feedback</li>
-              <li>seeks out and builds new partnerships</li>
-              <li>identifies and aligns collective resources to advance all BID Formation & Exploration work</li>
+              <li>Review updates on the formation process</li>
+              <li>Give regular feedback</li>
+              <li>Build new partnerships</li>
+              <li>Coordinate resources for BID exploration and formation</li>
             </ul>
           </div>
         </div>

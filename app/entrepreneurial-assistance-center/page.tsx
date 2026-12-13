@@ -11,19 +11,19 @@ export const metadata: Metadata = {
 export default function EacPage() {
   return (
     <main id="main-content">
-      <PageHero title="Entrepreneur Assistance Center" subtitle="Training and technical assistance for new and early-stage businesses." image={SITE.images.eac} />
+      <PageHero parent="Services" title="Entrepreneur Assistance Center" subtitle="Training and technical assistance for new and early-stage businesses." image={SITE.images.eac} />
 
       <section className="section container content-grid">
         <div>
           <p className="eyebrow">EAC</p>
-          <h2>Instruction, training, technical assistance, and support services.</h2>
+          <h2>Build your first business plan.</h2>
         </div>
         <div className="prose">
-          <p>Entrepreneurship Assistance Centers (EAC) is an enterprise development program that provides instruction, training, technical assistance, and support services to individuals who are interested in starting or recently started their own business, or entrepreneurs seeking to expand or strengthen their early-stage business.</p>
-          <p>The Staten Island EAC is a full-service center that offers 8- and 10-week programming designed to help participants become more familiar with different aspects of their business.</p>
+          <p>Whether you’re testing an idea, strengthening an early-stage business, or planning to expand, the Entrepreneur Assistance Center (EAC) can help you evaluate costs, register your business, and develop a marketing strategy.</p>
+          <p>Our 8- and 10-week programs give you time to work on your business with guidance from our team.</p>
           <div className="action-row">
-            <a href={SITE.external.eac} className="button secondary" target="_blank" rel="noopener noreferrer">Learn About EACs</a>
-            <a href="#program-inquiry" className="button primary">Request Free Help From SIBOC</a>
+            <a href="#program-inquiry" className="button primary">Request free help</a>
+            <a href={SITE.external.eac} className="button secondary" target="_blank" rel="noopener noreferrer">EAC directory</a>
           </div>
         </div>
       </section>

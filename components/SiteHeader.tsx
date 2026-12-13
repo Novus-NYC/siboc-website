@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, ChevronDown, Heart, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,8 +11,18 @@ export default function SiteHeader() {
   const pathname = usePathname() || "/";
   const currentPathname = pathname.replace(/\/$/, "") || "/";
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [dropdown, setDropdown] = useState("");
+  const navRef = useRef<HTMLElement>(null);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function isActive(href: string) {
     const cleanHref = href.includes("#") ? href.split("#")[0] : href;
@@ -21,7 +32,36 @@ export default function SiteHeader() {
 
   useEffect(() => {
     setOpen(false);
+    setDropdown("");
   }, [currentPathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1000px)");
+    function closeMenus() {
+      setOpen(false);
+      setDropdown("");
+    }
+    desktop.addEventListener("change", closeMenus);
+    return () => desktop.removeEventListener("change", closeMenus);
+  }, []);
+
+  useEffect(() => {
+    if (!dropdown) return;
+    function closeOutside(event: PointerEvent) {
+      if (!navRef.current?.contains(event.target as Node)) setDropdown("");
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      navRef.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+      setDropdown("");
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [dropdown]);
 
   useEffect(() => {
     if (!open) return;
@@ -83,69 +123,62 @@ export default function SiteHeader() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className="site-header" data-scrolled={scrolled || open}>
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <filter id="light-wordmark" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="-.6 0 0 0 1  0 -.4 0 0 1.08  0 -1 0 0 1.2  0 0 0 1 0" />
+          </filter>
+        </svg>
         <div className="container nav-shell">
           <Link href="/" className="brand" aria-label="SIBOC home" onClick={() => setOpen(false)}>
-            <span className="brand-mark" aria-hidden="true">
-              <SiteImage
-                src={SITE.logo}
-                width={170}
-                height={52}
-                alt=""
-                priority
-                sizes="170px"
-              />
-            </span>
-            <span className="brand-name">
-              SIBOC <span>Staten Island Business Outreach Center</span>
-            </span>
+            <SiteImage src={SITE.logo} width={164} height={50} alt="" priority sizes="164px" />
           </Link>
 
-          <nav className="desktop-nav" aria-label="Main navigation">
+          <nav className="desktop-nav" aria-label="Main navigation" ref={navRef}>
             {NAV.map((item) => {
-              const hasChildren = "children" in item && item.children;
-              const exactActive = isActive(item.href);
-              const active = exactActive || Boolean(hasChildren && item.children?.some((child) => isActive(child.href)));
-              const linkClass = `nav-link${active ? " active" : ""}${"cta" in item && item.cta ? " nav-cta" : ""}`;
-
-              if (hasChildren) {
+              if ("cta" in item) return null;
+              const current = isActive(item.href);
+              if (!("children" in item)) {
                 return (
-                  <div key={item.href} className="nav-group">
-                    <Link href={item.href} className={linkClass} aria-current={exactActive ? "page" : undefined}>
-                      {item.label}
-                      <span className="nav-chevron" aria-hidden="true" />
-                    </Link>
-                    <div className="submenu" aria-label={`${item.label} submenu`}>
-                      {item.children.map((child) => {
-                        const childActive = isActive(child.href);
-
-                        return (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            className={`submenu-link${childActive ? " active" : ""}`}
-                            aria-current={childActive ? "page" : undefined}
-                          >
-                            {child.label}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
+                  <Link key={item.href} className="nav-link" href={item.href} aria-current={current ? "page" : undefined}>
+                    {item.label}
+                  </Link>
                 );
               }
 
+              const expanded = dropdown === item.href;
+              const active = current || item.children.some((child) => isActive(child.href));
               return (
-                <Link key={item.href} href={item.href} className={linkClass} aria-current={active ? "page" : undefined}>
-                  {item.label}
-                </Link>
+                <div key={item.href} className="nav-group"
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) setDropdown("");
+                  }}
+                >
+                  <button
+                    type="button"
+                    className={active ? "nav-link active" : "nav-link"}
+                    aria-expanded={expanded}
+                    aria-controls={item.label}
+                    onClick={() => setDropdown(expanded ? "" : item.href)}
+                  >
+                    {item.label}<ChevronDown size={15} aria-hidden />
+                  </button>
+                  <div className="submenu" id={item.label} hidden={!expanded}>
+                    {item.href === "/projects" && <Link href={item.href} onClick={() => setDropdown("")}>All projects</Link>}
+                    {item.children.map((child) => (
+                      <Link key={child.href} href={child.href} onClick={() => setDropdown("")}>
+                        {child.label}<ArrowUpRight size={16} aria-hidden />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               );
             })}
           </nav>
 
-          <div className="mobile-nav-actions">
-            <Link href="/donate" className="mobile-donate" onClick={() => setOpen(false)}>
-              Donate
+          <div className="nav-actions">
+            <Link href="/donate" className="button donate" onClick={() => setOpen(false)}>
+              <Heart size={18} aria-hidden /> Donate
             </Link>
             <button
               ref={mobileButtonRef}
@@ -156,9 +189,7 @@ export default function SiteHeader() {
               aria-controls="mobile-navigation"
               onClick={() => setOpen((value) => !value)}
             >
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
+              {open ? <X aria-hidden /> : <Menu aria-hidden />}
             </button>
           </div>
         </div>

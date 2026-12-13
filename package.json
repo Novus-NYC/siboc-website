@@ -9,8 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
     "googleapis": "^174.0.1",
+    "lucide-react": "^1.91.0",
     "next": "^15.5.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

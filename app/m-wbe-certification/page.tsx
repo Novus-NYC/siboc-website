@@ -11,20 +11,19 @@ export const metadata: Metadata = {
 export default function MwbePage() {
   return (
     <main id="main-content">
-      <PageHero title="M/WBE Certification Assistance" subtitle="Minority- and Women-Owned Business support." image={SITE.images.mwbe} />
+      <PageHero parent="Services" title="M/WBE certification" subtitle="Free application support for minority- and women-owned businesses." image={SITE.images.mwbe} />
 
       <section className="section container content-grid">
         <div>
           <p className="eyebrow">Free certification support</p>
-          <h2>Learn about selling to government and certification with the City of New York.</h2>
+          <h2>Learn how to sell to New York City.</h2>
         </div>
         <div className="prose">
-          <p>The 2025 M/WBE Leadership Association is a group of community organizations selected by the New York City Council serving minority and women-owned businesses in New York.</p>
-          <p>Through this partnership with the NYC Department of Small Business Services (SBS), participating organizations are provided with tools and resources to teach firms about selling to government and the benefits of Minority and Women-owned Business Enterprise (M/WBE) certification with the City of New York.</p>
-          <p><strong>SIBOC offers FREE certification assistance.</strong></p>
+          <p>Our team can walk you through the City’s Minority and Women-owned Business Enterprise (M/WBE) certification process and help you understand how to bid on government contracts.</p>
+          <p>The 2025 M/WBE Leadership Association brings together community organizations selected by the New York City Council to serve minority- and women-owned businesses in partnership with the NYC Department of Small Business Services.</p>
           <div className="action-row">
-            <a href={SITE.external.nycMwbe} className="button secondary" target="_blank" rel="noopener noreferrer">Learn About NYC M/WBE Certification</a>
-            <a href="#program-inquiry" className="button primary">Request Free Help From SIBOC</a>
+            <a href="#program-inquiry" className="button primary">Request free help</a>
+            <a href={SITE.external.nycMwbe} className="button secondary" target="_blank" rel="noopener noreferrer">NYC certification guide</a>
           </div>
         </div>
       </section>
@@ -32,14 +31,12 @@ export default function MwbePage() {
       <section className="section muted-band">
         <div className="container">
           <div className="section-heading">
-            <p className="eyebrow">Benefits listed by SIBOC</p>
-            <h2>Reap the benefits of M/WBE certification.</h2>
+            <p className="eyebrow">Certification benefits</p>
+            <h2>What certification can offer</h2>
           </div>
-          <div className="feature-list">
+          <div className="offer-grid">
             {MWBE_BENEFITS.map((benefit) => (
-              <article key={benefit}>
-                <h3>{benefit}</h3>
-              </article>
+              <article className="offer-card" key={benefit}>{benefit}</article>
             ))}
           </div>
         </div>

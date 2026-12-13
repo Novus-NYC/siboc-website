@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="main-content">
-      <PageHero title="About SIBOC" subtitle="Serving Staten Island small businesses since 1980." image={SITE.images.about} />
+      <PageHero title="About SIBOC" subtitle="Serving Staten Island small businesses since 1980." image={SITE.images.about} imagePosition="center 68%" />
 
       <section className="section container content-grid">
         <div>
           <p className="eyebrow">Mission</p>
-          <h2>Empowering, educating, and elevating the Staten Island community.</h2>
+          <h2>Helping local businesses thrive.</h2>
         </div>
         <div className="prose">
           {ABOUT_PARAGRAPHS.map((paragraph) => (

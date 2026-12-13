@@ -12,25 +12,14 @@ export default function TestimonialsPage() {
 
   return (
     <main id="main-content">
-      <PageHero title="Client Testimonials" subtitle="Business owners and entrepreneurs supported by SIBOC." image={SITE.images.page} />
+      <PageHero title="Client stories" parent="About" subtitle="Staten Island entrepreneurs share their experiences with SIBOC." image={SITE.images.page} />
 
-      <section className="section container testimonial-intro">
-        <div>
-          <p className="eyebrow">Client stories</p>
-          <h2>Real Staten Island business owners describe the help they received from SIBOC.</h2>
-        </div>
-        <p>
-          These testimonials come from SIBOC clients and preserve the original attribution from the current SIBOC
-          website.
-        </p>
-      </section>
-
-      <section className="section muted-band testimonial-feature-wrap">
+      <section className="section testimonial-feature-wrap">
         <div className="container testimonial-feature">
           <aside className="testimonial-aside">
-            <p className="eyebrow">Featured testimonial</p>
+            <p className="eyebrow">Featured story</p>
             <blockquote>
-              <p>&ldquo;Through your guidance, encouragement, and patience She Media had the certifications to attract a Goliath-like Clear Channel.&rdquo;</p>
+              <p>&ldquo;Through your guidance, encouragement, and patience She Media had the certifications to attract a Goliath-like Clear Channel…&rdquo;</p>
             </blockquote>
             <footer>
               <strong>{featured.person}</strong>
@@ -66,21 +55,14 @@ export default function TestimonialsPage() {
         </div>
       </section>
 
-      <section className="section container testimonial-card-section">
-        <div className="section-heading">
-          <p className="eyebrow">More client experiences</p>
-          <h2>Certification, funding information, procurement support, and referrals.</h2>
-        </div>
-        <div className="testimonial-card-grid">
+      <section className="section muted-band testimonial-card-section">
+        <div className="container">
+          <div className="section-heading">
+            <h2>More client stories</h2>
+          </div>
+          <div className="testimonial-card-grid">
           {moreTestimonials.map((item) => (
             <article className="testimonial-card" key={item.person}>
-              <div className="testimonial-card-top">
-                <span aria-hidden="true">{item.person.charAt(0)}</span>
-                <div>
-                  <p>{item.business}</p>
-                  <small>{item.title}</small>
-                </div>
-              </div>
               <blockquote>
                 <p>{item.quote}</p>
               </blockquote>
@@ -96,6 +78,7 @@ export default function TestimonialsPage() {
               </footer>
             </article>
           ))}
+          </div>
         </div>
       </section>
     </main>

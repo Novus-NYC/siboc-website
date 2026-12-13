@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import SiteImage from "@/components/SiteImage";
-import { BREAKFAST_2025, EMPOWERMENT_PHOTOS, GOOGLE_CALENDAR_EMBED, SITE } from "@/lib/siteData";
+import EventGallery from "@/components/EventGallery";
+import { BREAKFAST_2025, GOOGLE_CALENDAR_EMBED, SITE } from "@/lib/siteData";
 
 export const metadata: Metadata = {
   title: "Events | SIBOC",
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
 export default function EventsPage() {
   return (
     <main id="main-content">
-      <PageHero title="Events" subtitle="SIBOC workshops, community programming, and past celebrations." image={SITE.images.events} />
+      <PageHero title="Events" subtitle="Join a workshop, meet local business owners, or revisit a past celebration." image="/images/siboc-empowerment-14.jpg" />
 
       <section className="section container">
         <div className="section-heading">
           <p className="eyebrow">Upcoming Events</p>
           <h2>Calendar</h2>
-          <p>Use the SIBOC calendar for current workshops, corridor programming, and community events.</p>
+          <a className="text-link" href={GOOGLE_CALENDAR_EMBED} target="_blank" rel="noopener noreferrer">Open calendar in a new tab</a>
         </div>
         <div className="calendar-frame">
           <iframe
@@ -63,20 +64,9 @@ export default function EventsPage() {
         <div className="container">
           <div className="section-heading">
             <p className="eyebrow">Event Photos</p>
-            <h2>SIBOC Empowerment moments.</h2>
+            <h2>Empowerment Breakfast gallery</h2>
           </div>
-          <div className="photo-gallery">
-            {EMPOWERMENT_PHOTOS.map((photo, index) => (
-              <figure className="photo-gallery-item" key={photo.src}>
-                <SiteImage
-                  src={photo.src}
-                  alt={photo.alt}
-                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                />
-                <figcaption>Photo {index + 1}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <EventGallery />
         </div>
       </section>
     </main>

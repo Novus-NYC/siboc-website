@@ -11,23 +11,23 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="main-content">
-      <PageHero title="Contact SIBOC" subtitle="Get free business assistance or ask a program question." image={SITE.images.contact} />
+      <PageHero title="Contact SIBOC" subtitle="Tell us about your business or ask about a free program." image={SITE.images.contact} />
 
       <section className="section container contact-grid">
-        <article className="panel contact-card">
+        <article className="contact-card">
           <p className="eyebrow">Get in touch</p>
           <h2>Staten Island Business Outreach Center</h2>
           <dl className="contact-list">
             <div>
-              <dt>Meet Us</dt>
-              <dd>{CONTACT.address}</dd>
+              <dt>Visit</dt>
+              <dd><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`}>{CONTACT.address}</a></dd>
             </div>
             <div>
-              <dt>Call Us</dt>
+              <dt>Call</dt>
               <dd><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></dd>
             </div>
             <div>
-              <dt>Email Us</dt>
+              <dt>Email</dt>
               <dd><a href={CONTACT.emailHref}>{CONTACT.email}</a></dd>
             </div>
           </dl>
@@ -38,7 +38,7 @@ export default function ContactPage() {
         </article>
 
         <article className="panel">
-          <InquiryForm title="Quick Message" buttonLabel="Send Message" />
+          <InquiryForm title="Send us a message" buttonLabel="Send message" />
         </article>
       </section>
     </main>
