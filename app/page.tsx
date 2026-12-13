@@ -71,7 +71,9 @@ export default function HomePage() {
 
       <section className="local-story dark">
         <div className="container">
-          <SiteImage src="/images/siboc-empowerment-1.jpg" alt="SIBOC community members at the Empowerment Breakfast" sizes="(max-width: 760px) 100vw, 45vw" />
+          <div className="local-story-photo">
+            <SiteImage src="/images/siboc-empowerment-1.jpg" alt="SIBOC community members at the Empowerment Breakfast" sizes="(max-width: 760px) 100vw, 45vw" />
+          </div>
           <div>
             <p className="eyebrow">About SIBOC</p>
             <h2>Part of the neighborhood <em>since 1980.</em></h2>

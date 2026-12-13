@@ -273,7 +273,7 @@ em { font: italic 400 1.16em/1 var(--serif); letter-spacing: -.025em; }
 /* Scroll effects are progressive enhancement. Content stays visible when unsupported. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    main :is(.home-heading, .section-heading, .content-grid > div, .lead-project > div, .neighborhood > div, .contact-card, .form-panel > div, .testimonial-aside, .testimonial-story, .event-detail > div, .calendar-link, .final-cta > div) {
+    main :is(.home-heading, .section-heading, .content-grid > div, .lead-project > div, .neighborhood > div, .contact-card, .form-panel > div, .testimonial-aside, .testimonial-story, .event-detail > div, .local-story-photo, .calendar-link, .final-cta > div) {
       animation: scroll-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
@@ -283,7 +283,7 @@ em { font: italic 400 1.16em/1 var(--serif); letter-spacing: -.025em; }
       animation-timeline: view();
       animation-range: entry 0% entry 85%;
     }
-    main :is(.local-story img, .event-detail img, .rounded-image) {
+    main :is(.event-detail img, .rounded-image) {
       animation: scroll-image linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
